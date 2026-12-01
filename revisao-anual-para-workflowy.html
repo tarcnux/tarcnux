@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão Anual do Sistema PARA no Workflowy — Guia Completo</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --proj: #ef4444;
+    --area: #f59e0b;
+    --res: #10b981;
+    --arch: #6366f1;
+    --goal: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 2rem 1rem;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    padding: 3rem;
+    border: 1px solid var(--border);
+  }
+  header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 1.55rem;
+    color: #0f172a;
+    margin: 2.75rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin: 1.75rem 0 0.6rem;
+  }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin: 0.5rem 0 1.25rem 1.5rem; }
+  li { margin-bottom: 0.45rem; }
+  .diagram-box {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.75rem 0;
+    text-align: center;
+  }
+  .diagram-caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .question-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .q-proj { border-left-color: var(--proj); }
+  .q-area { border-left-color: var(--area); }
+  .q-res { border-left-color: var(--res); }
+  .q-goal { border-left-color: var(--goal); }
+  .tag {
+    display: inline-block;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.8rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    margin-left: 0.35rem;
+  }
+  .smart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+    margin: 1.5rem 0;
+  }
+  .smart-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .smart-letter {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--goal);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .wf-mockup {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.9rem;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .wf-line {
+    padding: 0.3rem 0;
+    color: #334155;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wf-indent { padding-left: 1.5rem; }
+  .wf-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748b;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .tip-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 1.5rem; }
+    h1 { font-size: 1.75rem; }
+  }
+  a {
+  color: inherit; /* blue colors for links too */
+  text-decoration: inherit; /* no underline */
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="badge">Documentação &bull; Workflowy</span>
+    <h1> <a href="https://community.workflowy.com/t/para-system-yearly-review/1713" target="_blank"> 🔗 </a> Revisão Anual do Sistema PARA</h1>
+    <p class="subtitle">Revise seu sistema PARA anualmente para realinhar metas, hábitos e prioridades</p>
+  </header>
+
+  <p>Seja este o seu primeiro ano utilizando o <strong>Método PARA</strong> de Tiago Forte ou você já seja um praticante experiente, este guia foi criado para ajudá-lo a revisar o ano que passou e planejar o próximo por meio de um checklist simples. Fazer isso regularmente mantém você no caminho certo e garante que seu sistema acompanhe as mudanças nos seus objetivos pessoais e profissionais.</p>
+  <p>Embora você utilize seu sistema todos os dias, reservar um momento uma vez por ano para ampliar a visão (<em>zoom out</em>) e observar o cenário completo é um hábito poderoso. Com o passar do tempo, metas são concluídas e prioridades mudam. Ao final deste guia, você terá um modelo de checklist que pode duplicar todos os anos, tornando o processo leve, prático e eficaz.</p>
+
+  <h2>Revisar e Refletir</h2>
+  <p>Começaremos percorrendo as seções do PARA uma a uma, partindo da mais acionável para a menos acionável. Em cada categoria, você reunirá informações e responderá a perguntas reflexivas. Depois de passar pelas três seções principais (excluindo <em>Arquivos</em>), usaremos um quarto bloco de perguntas para conectar tudo e definir suas metas para o próximo ano.</p>
+  <p><strong>Dica prática:</strong> Abra duas abas ou janelas do Workflowy lado a lado — uma com o seu sistema PARA e outra com este checklist de revisão.</p>
+
+  <h3>1. Seção Projetos</h3>
+  <p>Abra sua seção <strong>Projetos</strong>. Dependendo de como você lida com projetos finalizados, garanta que você consiga visualizar tanto os projetos concluídos quanto os incompletos ou ainda em aberto.</p>
+  <p>Responda às perguntas abaixo com calma. O objetivo não é preencher tudo às pressas, mas ativar sua memória e entrar em um estado mental de reflexão e planejamento — <strong>o processo é o próprio objetivo</strong>.</p>
+
+  <div class="question-card q-proj">
+    <ol style="margin-bottom:0;">
+      <li>De quais projetos eu mais me orgulho? <span class="tag">#metas</span></li>
+      <li>Com quais tive mais dificuldade e por quê? <span class="tag">#mudanças</span> <span class="tag">#parar</span></li>
+      <li>O que aprendi com os projetos deste ano? <span class="tag">#metas</span> <span class="tag">#hábitos</span></li>
+      <li>Quais novos compromissos eu assumi? <span class="tag">#responsabilidades</span></li>
+      <li>Qual é o meu nível geral de satisfação com o meu processo? <span class="tag">#mudanças</span></li>
+      <li>Quais mudanças eu quero fazer? <span class="tag">#mudanças</span> <span class="tag">#hábitos</span></li>
+    </ol>
+  </div>
+
+  <p>Após responder às perguntas, faça uma organização e limpeza na seção: identifique quais projetos ativos se tornaram compromissos contínuos ou hábitos que deseja manter (mova-os para <strong>Áreas</strong>) e quais documentos ou modelos criados podem ser úteis no futuro (mova-os para <strong>Recursos</strong>).</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr1" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="30" y="55" width="160" height="75" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="110" y="90" font-size="16" font-weight="bold" fill="#7f1d1d" text-anchor="middle">Projetos</text>
+      <text x="110" y="110" font-size="11" fill="#991b1b" text-anchor="middle">Revisão e triagem</text>
+
+      <path d="M 190 78 L 350 48" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+      <text x="268" y="46" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">Compromissos contínuos</text>
+      <rect x="360" y="20" width="275" height="55" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="497" y="52" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">Áreas de Responsabilidade</text>
+
+      <path d="M 190 108 L 350 138" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+      <text x="268" y="148" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">Modelos e referências</text>
+      <rect x="360" y="110" width="275" height="55" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+      <text x="497" y="142" font-size="15" font-weight="bold" fill="#064e3b" text-anchor="middle">Recursos</text>
+    </svg>
+    <div class="diagram-caption">Triagem pós-reflexão da seção Projetos: promovendo compromissos a Áreas e salvando modelos em Recursos</div>
+  </div>
+
+  <h3>2. Seção Áreas</h3>
+  <p>Agora, navegue até a seção <strong>Áreas</strong> do seu Workflowy e responda às perguntas a seguir:</p>
+
+  <div class="question-card q-area">
+    <ol style="margin-bottom:0;">
+      <li>Quais áreas eu gerenciei melhor? <span class="tag">#metas</span></li>
+      <li>Quais áreas deveriam estar presentes, mas ainda não estão? <span class="tag">#responsabilidades</span> <span class="tag">#hábitos</span></li>
+      <li>O que aprendi ao manter essas áreas? <span class="tag">#hábitos</span></li>
+      <li>Com quais áreas tive mais dificuldade e por quê? <span class="tag">#mudanças</span> <span class="tag">#parar</span></li>
+      <li>Para quais novos projetos eu já estou pronto? <span class="tag">#metas</span> <span class="tag">#foco</span></li>
+      <li>Quais áreas não são mais relevantes? <span class="tag">#parar</span></li>
+    </ol>
+  </div>
+
+  <p>Na etapa de organização de <strong>Áreas</strong>: identifique áreas que amadureceram o suficiente para virar <strong>Projetos</strong> concretos; mova para <strong>Recursos</strong> áreas que não exigem mais manutenção ativa mas contêm material útil; e envie para <strong>Arquivos</strong> tudo o que perdeu relevância.</p>
+
+  <h3>3. Seção Recursos</h3>
+  <p>Na seção <strong>Recursos</strong>, o foco é decidir quais referências manter para consulta futura e identificar materiais que já possui e podem impulsionar seus planos neste ano.</p>
+
+  <div class="question-card q-res">
+    <ol style="margin-bottom:0;">
+      <li>Algum recurso antigo voltou a ser relevante? <span class="tag">#metas</span> <span class="tag">#foco</span></li>
+      <li>Em quais tópicos não tenho mais interesse? <span class="tag">#parar</span></li>
+      <li>Quais novos interesses desejo cultivar ou desenvolver? <span class="tag">#metas</span> <span class="tag">#hábitos</span></li>
+    </ol>
+  </div>
+
+  <p>Percorra seus recursos e mova de volta para <strong>Áreas</strong> aqueles que voltaram a exigir atenção contínua. Se houver materiais ligados a ações imediatas, mova-os para <strong>Projetos</strong>. Por fim, transfira para <strong>Arquivos</strong> os temas que não despertam mais seu interesse.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="25" y="75" width="160" height="75" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+      <text x="105" y="110" font-size="16" font-weight="bold" fill="#064e3b" text-anchor="middle">Recursos</text>
+      <text x="105" y="130" font-size="11" fill="#047857" text-anchor="middle">Curadoria anual</text>
+
+      <path d="M 185 90 L 355 45" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+      <text x="270" y="50" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">Ações concretas</text>
+      <rect x="365" y="18" width="275" height="50" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="502" y="48" font-size="15" font-weight="bold" fill="#7f1d1d" text-anchor="middle">Projetos</text>
+
+      <line x1="185" y1="112" x2="355" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+      <text x="270" y="104" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">Voltou a ser relevante</text>
+      <rect x="365" y="87" width="275" height="50" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="502" y="117" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">Áreas</text>
+
+      <path d="M 185 135 L 355 180" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+      <text x="270" y="180" font-size="11" font-weight="bold" fill="#4338ca" text-anchor="middle">Sem interesse atual</text>
+      <rect x="365" y="156" width="275" height="50" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="502" y="186" font-size="15" font-weight="bold" fill="#312e81" text-anchor="middle">Arquivos</text>
+    </svg>
+    <div class="diagram-caption">Destinos possíveis durante a revisão anual de Recursos</div>
+  </div>
+
+  <h2>Definindo Metas para o Futuro</h2>
+  <p>As metas que você estabelece para o novo ano são apenas uma parte do plano. Igualmente essenciais são as <strong>Áreas</strong> criadas para sustentar essas metas e os <strong>Projetos</strong> que as colocam em movimento. Sem estruturas práticas que mantenham seu foco, metas permanecem apenas boas intenções.</p>
+
+  <h3>Use o método S.M.A.R.T.</h3>
+  <div class="smart-grid">
+    <div class="smart-card">
+      <span class="smart-letter">S — Específica</span>
+      Defina com clareza exatamente o que você quer alcançar.
+    </div>
+    <div class="smart-card">
+      <span class="smart-letter">M — Mensurável</span>
+      Estabeleça critérios concretos para medir progresso e sucesso.
+    </div>
+    <div class="smart-card">
+      <span class="smart-letter">A — Atingível</span>
+      Garanta que a meta seja realista dentro da sua capacidade atual.
+    </div>
+    <div class="smart-card">
+      <span class="smart-letter">R — Relevante</span>
+      Alinhe a meta aos seus valores e objetivos maiores de vida.
+    </div>
+    <div class="smart-card">
+      <span class="smart-letter">T — Temporal</span>
+      Defina um prazo claro para trabalhar em direção ao resultado.
+    </div>
+  </div>
+
+  <h3>Conectando suas respostas com Hashtags no Workflowy</h3>
+  <p>No modelo de checklist no Workflowy, cada pergunta das seções anteriores possui <strong>hashtags</strong> (como <code>#metas</code>, <code>#hábitos</code>, <code>#mudanças</code>, <code>#parar</code>). Elas conectam suas reflexões passadas diretamente ao bloco final de planejamento. Ao clicar nas hashtags de cada pergunta final, o Workflowy filtra automaticamente suas respostas relevantes das etapas anteriores.</p>
+
+  <div class="diagram-box">
+    <div class="wf-mockup">
+      <div class="wf-line"><span class="wf-dot"></span><strong>Síntese e Planejamento Anual</strong></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>1. Quais são minhas metas para este ano? <span class="tag">#metas</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>2. Como vou alcançar essas metas? <span class="tag">#metas</span> <span class="tag">#mudanças</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>3. Quais hábitos devo desenvolver? <span class="tag">#hábitos</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>4. Como vou desenvolver esses hábitos? <span class="tag">#hábitos</span> <span class="tag">#mudanças</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>5. No que devo focar primeiro? <span class="tag">#foco</span> <span class="tag">#metas</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>6. Quais responsabilidades devo adicionar? <span class="tag">#responsabilidades</span></div>
+      <div class="wf-line wf-indent"><span class="wf-dot"></span>7. No que devo parar de focar? <span class="tag">#parar</span></div>
+    </div>
+    <div class="diagram-caption">Bloco final de perguntas no Workflowy: clique nas tags para filtrar automaticamente as respostas da revisão</div>
+  </div>
+
+  <h2>Preparando seu sistema para o sucesso</h2>
+  <p>Com suas metas definidas, o passo final é atualizar a estrutura do seu PARA para apoiar sua execução ao longo do ano:</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="25" width="195" height="125" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="117" y="65" font-size="15" font-weight="bold" fill="#7f1d1d" text-anchor="middle">1. Remover excessos</text>
+      <text x="117" y="92" font-size="12" fill="#991b1b" text-anchor="middle">Arquivar áreas que não</text>
+      <text x="117" y="110" font-size="12" fill="#991b1b" text-anchor="middle">fazem mais sentido</text>
+
+      <rect x="242" y="25" width="195" height="125" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="339" y="65" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">2. Criar Áreas de Hábito</text>
+      <text x="339" y="92" font-size="12" fill="#92400e" text-anchor="middle">Sustentar rotinas e</text>
+      <text x="339" y="110" font-size="12" fill="#92400e" text-anchor="middle">novas responsabilidades</text>
+
+      <rect x="464" y="25" width="195" height="125" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+      <text x="561" y="65" font-size="15" font-weight="bold" fill="#064e3b" text-anchor="middle">3. Criar Projetos</text>
+      <text x="561" y="92" font-size="12" fill="#047857" text-anchor="middle">Transformar metas em</text>
+      <text x="561" y="110" font-size="12" fill="#047857" text-anchor="middle">planos com prazo</text>
+    </svg>
+    <div class="diagram-caption">Os três passos finais para alinhar seu sistema PARA aos objetivos do novo ano</div>
+  </div>
+
+  <ol>
+    <li><strong>Remova áreas em que não está mais focado:</strong> Desobstrua sua seção <em>Áreas</em> arquivando responsabilidades encerradas para manter atenção total no que você decidiu desenvolver conscientemente.</li>
+    <li><strong>Crie Áreas para cultivar hábitos desejados:</strong> Transforme novos hábitos e responsabilidades em <em>Áreas</em> dedicadas para acompanhar seu progresso (e configure lembretes no seu calendário agora mesmo). <em>Exemplo:</em> para ler mais, crie a área <strong>Leitura</strong> com sua lista de livros e notas; ao iniciar um livro, use a função de <strong>espelhamento (Mirror)</strong> do Workflowy para exibi-lo também dentro de <em>Projetos</em>, facilitando retomar a leitura diariamente.</li>
+    <li><strong>Crie Projetos para alcançar suas metas:</strong> Converta suas metas imediatas em <em>Projetos</em> ativos com todos os materiais necessários à mão (por exemplo, um projeto <em>"Aprender Violão"</em> com plano de aulas, cifras e links de vídeos). Se uma meta só for começar mais tarde no ano, deixe-a em <em>Áreas</em> com uma tag de data para ativá-la no momento certo.</li>
+  </ol>
+
+  <div class="tip-box">
+    <strong>Guarde seu modelo para o próximo ano:</strong> Salve uma cópia limpa deste checklist de revisão anual dentro da sua seção <strong>Recursos</strong>. Assim, quando o próximo ano chegar, basta duplicar o modelo e iniciar sua revisão imediatamente sem perder tempo procurando onde o salvou.
+  </div>
+
+  <footer>
+    Adaptado do guia oficial da comunidade Workflowy sobre a Revisão Anual do Sistema PARA.
+  </footer>
+</div>
+</body>
+</html>
